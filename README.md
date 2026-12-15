@@ -24,6 +24,8 @@ On a full run with 31,783 images, 28,605 went into the index and 3,178 were held
 
 IVFPQ made the serialized index 21× smaller. Moving from 10 to 50 probes raised image Recall@10 by 0.66 percentage points and took about 2.8× as long in this batch benchmark.
 
+A fresh run from a clean clone on Kaggle (CLIP on a T4 GPU) gave the same index size (28,605 images), the same file sizes, and the same 21× ratio. The recall numbers were within 0.3 points of the table above. Image Recall@10 for IVFPQ was 65.38%, and caption Recall@10 was 50.70%, 46.25%, and 38.80% for the three indexes. Moving from 10 to 50 probes raised Recall@10 by 0.69 points. These small gaps come from different hardware, which slightly changes the CLIP features and the k-means training. Search times differ between machines, so they cannot be compared across runs.
+
 ## Run it
 
 Use Python 3.10 or newer and run the commands from the repository root. Set `FLICKR_DIR` to the directory containing the JPG files and `FLICKR_CAPTIONS` to the pipe-delimited `results.csv`. The scripts also check the usual local and Kaggle dataset paths. [Flickr30K download](https://www.kaggle.com/datasets/hsankesara/flickr-image-dataset)
